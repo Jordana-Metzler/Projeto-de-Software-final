@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <div class="header-line">
+    <h1 class="title">Relação de atletas</h1>
+    <form class="search" method="get" action="{{ url_for('athletes.list_create') }}">
+      <input class="search-input" type="text" name="q" value="{{ request.args.get('q','') }}" placeholder="Procurar atleta">
+      <button class="btn">Pesquisar</button>
+    </form>
+  </div>
+
+  {% if notes %}
+    <div class="observer-msg">
+      {% for n in notes %}
+        <div class="flash">{{ n }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Data de Nascimento</th>
+          <th>Posição</th>
+          <th>Federação</th>
+          <th>Número de Jogo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for a in atletas %}
+        <tr>
+          <td>{{ a['id'] }}</td>
+          <td><a href="{{ url_for('athletes.show', athlete_id=a['id']) }}">{{ a['nome'] }}</a></td>
+          <td>{{ a['data_nasc'] or "" }}</td>
+          <td>{{ a['posicao'] or "" }}</td>
+          <td>{{ a['federacao'] or "" }}</td>
+          <td>{{ a['numero'] or "" }}</td>
+          <td class="actions">
+            <a class="btn small" href="{{ url_for('athletes.show', athlete_id=a['id']) }}">Ver</a>
+            <a class="btn small warning" href="{{ url_for('athletes.edit_form', athlete_id=a['id']) }}">Editar</a>
+            <a class="btn small danger open-delete" href="#"
+               data-id="{{ a['id'] }}" data-name="{{ a['nome'] }}">Excluir</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="muted">Nenhum atleta encontrado.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal de confirmação -->
+  <div class="modal" id="confirmModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-card">
+        <h3>Confirmar a exclusão</h3>
+        <p>Você tem certeza que deseja excluir este atleta?</p>
+        <div class="row">
+          <form id="deleteForm" method="post">
+            <button class="btn primary" type="submit">Confirmar</button>
+            <button class="btn" id="cancelBtn" type="button">Cancelar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Mensagens/observer somem em 3s
+  setTimeout(() => {
+    document.querySelectorAll('.flash, .observer-msg').forEach(el => el.remove());
+  }, 3000);
+
+  // Modal de confirmação de exclusão
+  const modal = document.getElementById('confirmModal');
+  const deleteForm = document.getElementById('deleteForm');
+  const cancelBtn = document.getElementById('cancelBtn');
+
+  document.querySelectorAll('.open-delete').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = link.getAttribute('data-id');
+      // usa a rota /athletes/delete/<id>
+      deleteForm.action = "{{ url_for('athletes.delete', athlete_id=0) }}".replace('/0', '/' + id);
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    });
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  });
+
+  // fecha modal ao clicar fora
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+    }
+  });
+</script>
+{% endblock %}

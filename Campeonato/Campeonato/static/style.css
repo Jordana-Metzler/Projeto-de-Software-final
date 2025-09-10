@@ -1,0 +1,202 @@
+:root {
+    --bg: #f0f2f5;
+    --text: #0b1020;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --line: #e5e7eb;
+    --primary: #1f7ae0;
+    --primary-700: #1664bb;
+    --danger: #c03;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+* { box-sizing: border-box }
+
+html, body { margin: 0; padding: 0 }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Topbar */
+.topbar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 20px; background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 10;
+}
+.brand { font-weight: 700 }
+.menu { display: flex; list-style: none; gap: 16px; margin: 0; padding: 0 }
+.menu a { color: #111827; text-decoration: none }
+.menu .active a { font-weight: 600 }
+.spacer { flex: 1 }
+.avatar { margin-right: 8px }
+.logout { color: #374151; text-decoration: none }
+
+/* Layout básico */
+.container { max-width: 1200px; margin: 24px auto; padding: 0 16px }
+.card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; box-shadow: var(--shadow); padding: 16px;
+}
+.header-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px }
+.title { margin: 0 }
+
+/* Busca */
+.search { display: flex; gap: 8px; align-items: center }
+.search-input {
+    padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 8px; min-width: 280px; background: #fff;
+}
+
+/* Botões */
+.btn {
+    padding: 10px 14px; border: none; border-radius: 8px;
+    background: var(--primary); color: #fff; cursor: pointer;
+    text-decoration: none; display: inline-block;
+}
+.btn.primary { background: var(--primary); color: #fff }
+.btn.primary:hover { background: var(--primary-700) }
+.btn.danger { background: var(--danger); color: #fff }
+.btn.danger:hover { background: #a00 }
+.link-danger { color: var(--danger); text-decoration: none }
+
+/* Tabela */
+.table { width: 100%; border-collapse: collapse }
+.table th, .table td {
+    padding: 12px 10px; border-bottom: 1px solid var(--line);
+    text-align: left; font-size: 14px;
+}
+.table th { color: #374151; font-weight: 600 }
+.actions a { margin-right: 8px }
+.muted { color: var(--muted); text-align: center }
+
+/* Mensagens */
+.messages { display: grid; gap: 8px; margin: 8px 0 }
+.msg { padding: 10px 12px; border-radius: 8px; background: #eef2f7 }
+.msg.success { background: #e9fbe9 }
+.msg.info    { background: #eaf3ff }
+.msg.warning { background: #fff5e6 }
+.msg.danger  { background: #ffeaea }
+
+/* -------- MODAL -------- */
+.modal {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, .25);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal[aria-hidden="false"] { display: flex }
+.modal-dialog { max-width: 540px; width: 100% }
+.modal-card {
+    background: #fff; border-radius: 12px; border: 1px solid var(--line);
+    box-shadow: var(--shadow); padding: 24px;
+}
+.modal-card h3 { margin: 0 0 8px }
+.modal-card p  { margin: 0 0 16px; color: #4b5563 }
+.row { display: flex; gap: 8px }
+.modal-open { overflow: hidden }
+
+/* ======== FORMULÁRIO DO ATLETA ======== */
+
+/* Centraliza o cartão no viewport */
+.form-container {
+    min-height: calc(100vh - 200px); /* altura da tela menos o cabeçalho */
+    display: flex;
+    justify-content: center;  /* centraliza horizontalmente */
+    align-items: flex-start;  /* joga o card pro topo */
+    margin-top: 60px;         /* controla a distância do topo */
+}
+
+
+/* Cartão que envolve título + formulário */
+.athlete-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; box-shadow: var(--shadow);
+    width: 100%; max-width: 560px; padding: 28px;
+}
+
+/* Título centralizado */
+.form-title { margin: 0 0 16px; text-align: center }
+
+/* Empilha os campos e centraliza-os dentro do cartão */
+.athlete-form {
+    display: flex; flex-direction: column; gap: 14px;
+    align-items: center;               /* centraliza horizontalmente o bloco de cada campo */
+}
+
+/* Largura dos labels/inputs centralizados */
+.athlete-form label,
+.athlete-form input {
+    width: 100%;
+    max-width: 360px;                  /* controla a largura “coluna” no centro */
+}
+
+/* Texto do label alinhado à esquerda dentro do bloco */
+.athlete-form label {
+    font-size: 14px; color: #374151; font-weight: 600;
+    align-self: center;                /* mantém o label na mesma coluna do input */
+}
+
+/* Inputs padrão */
+.athlete-form input {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px; background: #fff; font-size: 14px;
+}
+
+/* “Data de Nascimento” quebrado em 2 linhas */
+.label-break { line-height: 1.1 }
+
+/* Ações alinhadas e com mesma largura da coluna de campos */
+.form-actions {
+    width: 100%;
+    max-width: 360px;
+    display: flex; justify-content: space-between;
+    margin-top: 8px;
+}
+
+/* Visual de exibição do atleta */
+.athlete-form .field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+}
+
+.athlete-form .field label {
+    font-size: 13px;
+    color: #374151;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.athlete-form .field .value {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 14px;
+}
+
+/* Centraliza os botões apenas no login */
+.form-actions.center {
+    justify-content: center;
+    gap: 12px;   /* espaço entre Cancelar e Entrar */
+}
+
+.login-hint {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.login-page-header {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 24px 16px;
+  margin: 0 0 24px 0;
+}
+.login-page-header h1 { margin: 0; font-size: 24px; font-weight: 600; }

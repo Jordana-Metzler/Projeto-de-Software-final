@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block page_header %}
+<header class="login-page-header">
+  <h1>🏐 Sistema de Registro de Atletas</h1>
+</header>
+{% endblock %}
+
+{% block content %}
+
+
+<div class="form-container">
+  <div class="athlete-card">
+    <h2 class="form-title">Entrar</h2>
+
+    <form class="athlete-form" method="post" action="{{ url_for('auth.login') }}">
+      <label for="username">Usuário</label>
+      <input id="username" name="username" type="text" placeholder="Seu usuário" required autofocus>
+
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" placeholder="Sua senha" required>
+
+      <div class="form-actions center">
+        <a class="btn" href="{{ url_for('athletes.list_create') }}">Cancelar</a>
+        <button class="btn primary" type="submit">Entrar</button>
+      </div>
+    </form>
+
+    <p class="login-hint">Usuário e Senha = <strong>admin</strong></p>
+  </div>
+</div>
+
+{% endblock %}

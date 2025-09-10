@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-container">
+  <div class="athlete-card">
+    <h2 class="form-title">Registro do Atleta</h2>
+
+    <form method="post" action="{{ action }}" class="athlete-form">
+      <label for="id">ID</label>
+      <input type="text" id="id" name="id" value="{{ a['id'] if a['id'] is not none else '' }}" placeholder="Gerado pelo sistema" disabled>
+
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" name="nome" value="{{ a['nome'] }}" placeholder="Informe o nome" required>
+
+      <label for="data_nasc" class="label-break">Data de<br>Nascimento</label>
+      <input type="date" id="data_nasc" name="data_nasc" value="{{ a['data_nasc'] }}" placeholder="YYYY-MM-DD">
+
+      <label for="posicao">Posição</label>
+      <input type="text" id="posicao" name="posicao" value="{{ a['posicao'] }}" placeholder="Posição">
+
+      <label for="federacao">Federação</label>
+      <input type="text" id="federacao" name="federacao" value="{{ a['federacao'] }}" placeholder="Federação">
+
+      <label for="numero">Número de Jogo</label>
+      <input type="number" id="numero" name="numero" value="{{ a['numero'] or 0 }}">
+
+      <div class="form-actions">
+        <a class="btn" href="{{ url_for('athletes.list_create') }}">Cancelar</a>
+        <button class="btn primary" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

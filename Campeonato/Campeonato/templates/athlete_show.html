@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-container">
+  <div class="athlete-card">
+    <h2 class="form-title">Detalhes do Atleta</h2>
+
+    <div class="athlete-form">
+      <div class="field">
+        <label>ID</label>
+        <span class="value">{{ a['id'] }}</span>
+      </div>
+
+      <div class="field">
+        <label>Nome</label>
+        <span class="value">{{ a['nome'] }}</span>
+      </div>
+
+      <div class="field">
+        <label>Data de Nascimento</label>
+        <span class="value">{{ a['data_nasc'] }}</span>
+      </div>
+
+      <div class="field">
+        <label>Posição</label>
+        <span class="value">{{ a['posicao'] }}</span>
+      </div>
+
+      <div class="field">
+        <label>Federação</label>
+        <span class="value">{{ a['federacao'] }}</span>
+      </div>
+
+      <div class="field">
+        <label>Número de Jogo</label>
+        <span class="value">{{ a['numero'] }}</span>
+      </div>
+
+      <div class="form-actions">
+        <a class="btn" href="{{ url_for('athletes.list_create') }}">Voltar</a>
+        <a class="btn primary" href="{{ url_for('athletes.edit_form', athlete_id=a['id']) }}">Editar</a>
+        <form action="{{ url_for('athletes.delete', athlete_id=a['id']) }}" method="post" style="display:inline">
+          <button class="btn danger" type="submit" onclick="return confirm('Excluir este atleta?');">Excluir</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

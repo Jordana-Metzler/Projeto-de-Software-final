@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Campeonato Web" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  {% if not hide_topbar %}
+  <nav class="topbar">
+    <div class="brand">🏐Registro de atletas</div>
+    <ul class="menu">
+      <li class="active"><a href="{{ url_for('athletes.list_create') }}">Atletas</a></li>
+      <li><a href="#">Times</a></li>
+      <li><a href="#">Campeonatos</a></li>
+    </ul>
+    <div class="spacer"></div>
+
+    {% if session.get('user') %}
+      <a class="btn primary" href="{{ url_for('athletes.new_form') }}"> +Atleta</a>
+      <a class="btn danger" href="{{ url_for('auth.logout') }}">Sair</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  {# 🔹 Cabeçalho de página FULL-WIDTH (fora do container) #}
+  {% block page_header %}{% endblock %}
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+        <div id="flash-area" class="messages">
+          {% for cat, msg in messages %}
+            <div class="msg {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    // Esconde mensagens (flash/observer) após 3s
+    setTimeout(() => {
+      const box = document.getElementById('flash-area');
+      if (box) box.style.display = 'none';
+    }, 3000);
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
